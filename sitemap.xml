@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alialoraini.sa/</loc><lastmod>2026-11-21</lastmod><priority>1.0</priority></url>
-  <url><loc>https://alialoraini.sa/about.html</loc><lastmod>2026-11-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://alialoraini.sa/career.html</loc><lastmod>2026-11-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://alialoraini.sa/insights.html</loc><lastmod>2026-11-21</lastmod><priority>0.6</priority></url>
-  <url><loc>https://alialoraini.sa/contact.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://alialoraini.sa/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/about.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/career.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/insights.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/contact.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/insights/data-builds-the-future.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/insights/one-model-of-the-truth.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/insights/cities-that-read-their-people.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/about.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/career.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/insights.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/contact.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/insights/data-builds-the-future.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/insights/one-model-of-the-truth.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alialoraini.sa/en/insights/cities-that-read-their-people.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

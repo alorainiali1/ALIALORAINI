@@ -1,7 +1,5 @@
 # alialoraini.sa
 
-Personal site of Ali Aloraini · Data & Strategy. Hand-coded static site on GitHub Pages.
+Personal site of Ali Aloraini. Static, on GitHub Pages. Arabic at the root, English in en/.
 
-- `index.html` – the opening: film-title vision line, points that form the name, Riyadh at night.
-- `about.html`, `career.html`, `insights.html`, `contact.html` – magazine-cover pages (Arabic / English).
-- `assets/` – shared styles, script, share image and icons.
+Map data: OpenStreetMap contributors (ODbL) and Kontur Population 2023 (CC BY 4.0), simplified.

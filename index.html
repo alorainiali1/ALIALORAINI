@@ -1,287 +1,47 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-l="ar">
+<html lang="ar" dir="rtl" class="nojs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>علي العريني | Data &amp; Strategy</title>
-<meta name="description" content="علي العريني | Data &amp; Strategy. البيانات لا تصف المستقبل، بل تبنيه.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>علي العريني | البيانات والاستراتيجية</title>
+<meta name="description" content="علي العريني: أقرأ المدن بالبيانات وأبني عليها القرار. الدرعية والرياض الخضراء والقدية، ورؤية لقيادة مؤسسة تقودها البيانات.">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://alialoraini.sa/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Ali Aloraini"><meta property="og:title" content="علي العريني | Data &amp; Strategy"><meta property="og:description" content="البيانات لا تصف المستقبل، بل تبنيه."><meta property="og:url" content="https://alialoraini.sa/"><meta property="og:image" content="https://alialoraini.sa/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alialoraini.sa/assets/og.jpg">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:wght@300;400;700;800&family=Inter+Tight:wght@200;300;400;600&family=JetBrains+Mono:wght@300;400&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ali Aloraini", "alternateName": "علي العريني", "url": "https://alialoraini.sa/", "sameAs": ["https://www.linkedin.com/in/alorainiali"], "worksFor": {"@type": "Organization", "name": "Dar Al-Handasah"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "King Saud University"}, "hasCredential": "PMP", "knowsAbout": ["Data strategy", "BIM", "Project management", "Transport planning"], "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}}</script>
+<link rel="alternate" hreflang="ar" href="https://alialoraini.sa/"><link rel="alternate" hreflang="en" href="https://alialoraini.sa/en/"><link rel="alternate" hreflang="x-default" href="https://alialoraini.sa/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="علي العريني"><meta property="og:title" content="علي العريني | البيانات والاستراتيجية"><meta property="og:description" content="علي العريني: أقرأ المدن بالبيانات وأبني عليها القرار. الدرعية والرياض الخضراء والقدية، ورؤية لقيادة مؤسسة تقودها البيانات."><meta property="og:url" content="https://alialoraini.sa/"><meta property="og:image" content="https://alialoraini.sa/og-ar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/zain-arabic-300.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/zain-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ali Aloraini", "alternateName": "علي العريني", "url": "https://alialoraini.sa/", "sameAs": ["https://www.linkedin.com/in/alorainiali"], "worksFor": {"@type": "Organization", "name": "Dar Al-Handasah"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "King Saud University"}, "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Project Management Professional (PMP)"}, "address": {"@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA"}}</script>
 </head>
-<body>
-<style>
-/* Layout: one fixed canvas of gold particles under a 520vh scroll. Film-title words → chaos becomes his name → the name becomes Riyadh at night, linked by data lines */
-:root{
-  --bg:#050505; --ink:#F3EFE7; --mute:#8C867B; --gold:#C9A86A; --gold2:#EAD4A6; --hair:rgba(234,212,166,.16);
-  --ar:'Zain',Tahoma,sans-serif; --en:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  --ease:cubic-bezier(.7,0,.2,1);
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{overflow-x:clip;background:var(--bg)}
-body{margin:0;color:var(--ink);font-family:var(--ar);-webkit-font-smoothing:antialiased}
-:root[data-l="en"] body{font-family:var(--en)}
-:root:not([data-l="en"]) [lang="en"]{display:none!important}
-:root[data-l="en"] [lang="ar"]{display:none!important}
-#cv{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0}
-
-.top{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
-  padding:calc(22px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px));opacity:0;transition:opacity 1.6s}
-.shown .top{opacity:1}
-.mark{font-weight:700;font-size:18px}
-:root[data-l="en"] .mark{font-weight:600;font-size:15px}
-.mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.lng{background:none;border:1px solid var(--hair);color:var(--gold2);border-radius:99px;padding:7px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;cursor:pointer}
-.lng:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
-
-.layer{position:fixed;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;text-align:center;
-  padding:0 max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px))}
-
-/* scene A: film title */
-.title h1{margin:0;font-weight:300;font-size:clamp(38px,6vw,96px);line-height:1.2;max-width:16ch;text-wrap:balance}
-:root[data-l="en"] .title h1{font-weight:200;letter-spacing:-.04em;max-width:14ch}
-.title .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.15em);transition:opacity 1.4s ease,filter 1.6s ease,transform 1.6s var(--ease)}
-.title .w.on{opacity:1;filter:blur(0);transform:none}
-.title .w.g{color:var(--gold2);font-weight:700}
-:root[data-l="en"] .title .w.g{font-weight:400}
-.credit{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transition:opacity 1.5s}
-.credit.on{opacity:1}
-.credit .tick{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:dr 2.2s var(--ease) infinite;transform-origin:top}
-@keyframes dr{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-/* scene B: name caption */
-.nameCap{align-content:end;padding-bottom:calc(12vh + env(safe-area-inset-bottom,0px))}
-.nameCap .row{display:flex;flex-direction:column;align-items:center;gap:14px}
-.nameCap .ds{font-family:var(--mono);font-size:12px;letter-spacing:.42em;color:var(--gold2);text-transform:uppercase}
-.nameCap p{margin:0;font-size:clamp(18px,1.6vw,22px);color:rgba(243,239,231,.75);max-width:42ch;line-height:1.7}
-
-/* scene C: city */
-.city{place-items:end start;text-align:start;padding-bottom:calc(9vh + env(safe-area-inset-bottom,0px))}
-.city .box{max-width:min(620px,92vw)}
-.city .fig{display:block;margin-bottom:18px;color:var(--gold)}
-.city h2{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,70px);line-height:1.12;text-wrap:balance}
-:root[data-l="en"] .city h2{font-weight:200;letter-spacing:-.035em}
-.city h2 em{font-style:normal;color:var(--gold2);font-weight:700}
-:root[data-l="en"] .city h2 em{font-weight:400}
-.city p{margin:20px 0 0;color:rgba(243,239,231,.72);font-size:clamp(17px,1.4vw,20px);line-height:1.7;max-width:46ch}
-.city .go{pointer-events:auto;display:inline-flex;gap:12px;align-items:center;margin-top:26px;padding:14px 22px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:16px}
-.city .go:hover{background:var(--gold2)}
-.city .go:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-
-.hud{position:fixed;z-index:6;bottom:calc(22px + env(safe-area-inset-bottom,0px));inset-inline-end:max(22px,env(safe-area-inset-right,0px));display:flex;gap:14px;align-items:center;opacity:0;transition:opacity 1.5s}
-.shown .hud{opacity:1}
-.bar{width:110px;height:1px;background:var(--hair);position:relative}
-.bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
-[dir="rtl"] .bar i{transform-origin:right}
-
-.track{height:520vh;position:relative;z-index:1}
-.after{position:relative;z-index:2;background:var(--bg);min-height:40vh;display:grid;place-items:center;color:var(--mute);font-size:16px;padding:40px max(22px,env(safe-area-inset-left,0px))}
-@media (max-width:700px){.hud{display:none}.city{padding-bottom:calc(6vh + env(safe-area-inset-bottom,0px))}}
-@media (prefers-reduced-motion:reduce){.title .w{transition:none}}
-
-.inav{display:flex;gap:22px;align-items:center}
-.inav a{color:rgba(243,239,231,.75);text-decoration:none;font-size:15px;transition:color .3s}
-:root[data-l="en"] .inav a{font-size:13px}
-.inav a:hover{color:var(--gold2)}
-@media (max-width:820px){.inav{display:none}}
-.issue{position:relative;z-index:7;background:var(--bg);padding:110px max(22px,env(safe-area-inset-right,0px)) 40px max(22px,env(safe-area-inset-left,0px));border-top:1px solid var(--hair)}
-.issue .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;max-width:1240px;margin:0 auto 40px}
-.issue h2{margin:0;font-weight:300;font-size:clamp(34px,4.6vw,72px);line-height:1.05}
-:root[data-l="en"] .issue h2{font-weight:200;letter-spacing:-.04em}
-.toc{max-width:1240px;margin:0 auto;border-top:1px solid var(--hair)}
-.toc a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);transition:padding .6s var(--ease),color .4s}
-.toc a:hover{padding-inline-start:18px;color:var(--gold2)}
-.toc .k{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--gold)}
-.toc strong{font-weight:300;font-size:clamp(32px,4.4vw,66px);line-height:1.1}
-:root[data-l="en"] .toc strong{font-weight:200;letter-spacing:-.04em}
-.toc small{display:block;font-size:16px;color:var(--mute);margin-top:6px}
-.toc .ar{font-size:26px;color:var(--gold)}
-.ftr{position:relative;z-index:7;background:var(--bg);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px max(22px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));color:var(--mute);font-size:14px;border-top:1px solid var(--hair)}
-.ftr a{color:inherit;text-decoration:none}
-.ic{width:.78em;height:.78em;color:var(--gold);vertical-align:-.05em;margin-inline-start:3px}
-@media (max-width:700px){.toc a{grid-template-columns:50px minmax(0,1fr) auto;gap:14px}}
-.curtain{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--bg);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--ease)}
-.curtain::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--gold);box-shadow:0 0 18px var(--gold)}
-.leaving .curtain{transform:scaleY(1)}
-</style>
-
-<canvas id="cv" aria-hidden="true"></canvas>
-
-<header class="top">
-  <span class="mark"><span lang="ar">علي العريني</span><span lang="en">Ali Aloraini</span></span>
-<nav class="inav" aria-label="Main"><a href="/about.html"><span lang="ar">عني</span><span lang="en">About</span></a><a href="/career.html"><span lang="ar">المسيرة</span><span lang="en">Career</span></a><a href="/insights.html"><span lang="ar">رؤى</span><span lang="en">Insights</span></a><a href="/contact.html"><span lang="ar">تواصل</span><span lang="en">Contact</span></a></nav>
-  <div style="display:flex;gap:18px;align-items:center"><span class="mono" id="clk">Riyadh</span><button class="lng" id="lng" type="button"><span lang="ar">EN</span><span lang="en">ع</span></button></div>
-</header>
-
-<div class="layer title" id="A">
-  <h1 id="h1"></h1>
-  <div class="credit" id="credit"><span class="mono" lang="ar" style="font-family:var(--ar);letter-spacing:0;font-size:14px">مرّر</span><span class="mono" lang="en">Scroll</span><span class="tick"></span></div>
-</div>
-
-<div class="layer nameCap" id="B">
-  <div class="row">
-    <span class="ds">Data &amp; Strategy</span>
-    <p><span lang="ar">كل نقطة كانت مبعثرة. البيانات حين تُرتّب تصنع هوية، وتصنع قرارًا.</span><span lang="en">Every point was scattered. Data, once ordered, becomes an identity, and a decision.</span></p>
-  </div>
-</div>
-
-<div class="layer city" id="C">
-  <div class="box">
-    <span class="mono fig">Fig. 02 · Riyadh · 24.71° N 46.67° E</span>
-    <h2><span lang="ar">المدينة شبكة قرارات،<br><em>والبيانات هي ما يربطها.</em></span><span lang="en">A city is a network of decisions.<br><em>Data is what connects it.</em></span></h2>
-    <p><span lang="ar">من الدرعية إلى قلب الرياض، عملت على مشاريع تشكّل المدينة. والخطوة القادمة قيادة مؤسسة تقرأ هذه الشبكة وتبني عليها.</span><span lang="en">From Diriyah to the heart of Riyadh, I have worked on projects that shape the city. The next step is leading an organisation that reads this network and builds on it.</span></p>
-    <a class="go" href="/career.html" id="go"><span lang="ar">اكتشف المسيرة</span><span lang="en">Explore the journey</span><span aria-hidden="true">←</span></a>
-  </div>
-</div>
-
-<main class="track" id="track"></main>
-<section class="issue" id="issue">
-  <div class="hd"><h2><span lang="ar">استكشف</span><span lang="en">Explore</span></h2><span class="mono">DATA &amp; STRATEGY</span></div>
-  <nav class="toc" aria-label="Contents"><a href="/about.html"><span class="k">01</span><span><strong><span lang="ar">عني</span><span lang="en">About</span></strong><small><span lang="ar">المؤسسات القادمة ستقودها البيانات</span><span lang="en">The next organisations will be led by data</span></small></span><span class="ar" aria-hidden="true"><span lang="ar">←</span><span lang="en">→</span></span></a><a href="/career.html"><span class="k">02</span><span><strong><span lang="ar">المسيرة</span><span lang="en">Career</span></strong><small><span lang="ar">خمس محطات صنعت نظرتي</span><span lang="en">Five stations that shaped my view</span></small></span><span class="ar" aria-hidden="true"><span lang="ar">←</span><span lang="en">→</span></span></a><a href="/insights.html"><span class="k">03</span><span><strong><span lang="ar">رؤى</span><span lang="en">Insights</span></strong><small><span lang="ar">أفكار عن المستقبل والقرار</span><span lang="en">Thinking on the future and decisions</span></small></span><span class="ar" aria-hidden="true"><span lang="ar">←</span><span lang="en">→</span></span></a><a href="/contact.html"><span class="k">04</span><span><strong><span lang="ar">تواصل</span><span lang="en">Contact</span></strong><small><span lang="ar">إذا كنت تبني مؤسسة تقودها البيانات</span><span lang="en">If you are building a data-led organisation</span></small></span><span class="ar" aria-hidden="true"><span lang="ar">←</span><span lang="en">→</span></span></a></nav>
-</section>
-<footer class="ftr"><span>© 2026 <span lang="ar">علي العريني</span><span lang="en">Ali Aloraini</span></span><a href="https://www.linkedin.com/in/alorainiali" target="_blank" rel="noopener">LinkedIn <svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="/ali-aloraini.vcf"><span lang="ar">احفظ جهة الاتصال</span><span lang="en">Save contact</span></a><span style="direction:ltr">alialoraini.sa</span></footer>
-<div class="curtain" aria-hidden="true"></div>
-
-<div class="hud"><span class="mono" id="pct">000</span><span class="bar"><i id="bar"></i></span></div>
-
-<script>
-(function(){
-var R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var words={ar:[['البيانات'],['لا'],['تصف'],['المستقبل،'],['br'],['بل','g'],['تبنيه.','g']],en:[['Data'],['doesn’t'],['describe'],['the'],['future.'],['br'],['It','g'],['builds','g'],['it.','g']]};
-var played=false,nameReady=false;
-function buildTitle(l,instant){var h=document.getElementById('h1');h.innerHTML='';var els=[];
-  words[l].forEach(function(w){if(w[0]==='br'){h.appendChild(document.createElement('br'));return}var s=document.createElement('span');s.className='w'+(w[1]?' g':'');s.textContent=w[0];h.appendChild(s);h.appendChild(document.createTextNode(' '));els.push(s)});
-  if(instant||played){els.forEach(function(s){s.classList.add('on')});return}
-  var t=900;els.forEach(function(s,i){setTimeout(function(){s.classList.add('on')},t+i*(reduce?0:520)+(s.classList.contains('g')&&!els[i-1].classList.contains('g')?500:0))});
-  setTimeout(function(){played=true;document.getElementById('credit').classList.add('on');document.body.classList.add('shown')},t+els.length*520+1400);
-}
-function setL(l){R.setAttribute('data-l',l);R.lang=l;R.dir=l==='en'?'ltr':'rtl';try{localStorage.setItem('l',l)}catch(e){}buildTitle(l);if(nameReady)makeName()}
-var sv='ar';try{sv=localStorage.getItem('l')||'ar'}catch(e){}
-document.getElementById('lng').onclick=function(){setL(R.getAttribute('data-l')==='en'?'ar':'en')};
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;var h=a.getAttribute('href')||'';if(h.charAt(0)!=='/')return;e.preventDefault();document.body.classList.add('leaving');setTimeout(function(){location.href=h},reduce?0:650)});
-addEventListener('pageshow',function(e){if(e.persisted)document.body.classList.remove('leaving')});
-var clk=document.getElementById('clk');function tick(){try{clk.textContent='Riyadh '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}}tick();setInterval(tick,15000);
-
-var cv=document.getElementById('cv'),x=cv.getContext('2d'),W,H,DPR=Math.min(devicePixelRatio||1,2),N;
-var P=[];/* each: rx,ry chaos; nx,ny name; cx,cy city; b brightness; ph phase */
-function rnd(a,b){return a+Math.random()*(b-a)}
-
-/* Riyadh, drawn from its real road skeleton (schematic): King Fahd Rd spine, ring roads, Makkah Rd, Wadi Hanifa, Diriyah */
-var roads=[
- {p:[[.50,.02],[.51,.25],[.515,.5],[.52,.75],[.52,.98]],w:1},              /* King Fahd Rd */
- {p:[[.18,.22],[.40,.21],[.62,.22],[.84,.24]],w:.9},                         /* Northern Ring */
- {p:[[.84,.24],[.85,.45],[.84,.66],[.80,.86]],w:.9},                         /* Eastern Ring */
- {p:[[.22,.86],[.45,.88],[.66,.88],[.80,.86]],w:.8},                         /* Southern Ring */
- {p:[[.10,.58],[.32,.57],[.52,.56],[.72,.55],[.92,.54]],w:.85},              /* Makkah Rd */
- {p:[[.30,.04],[.37,.30],[.40,.50],[.43,.72],[.46,.96]],w:.7},               /* King Abdulaziz / Olaya axis */
- {p:[[.64,.06],[.66,.30],[.68,.55],[.70,.82]],w:.6},
- {p:[[.10,.38],[.35,.38],[.60,.39],[.88,.40]],w:.6},
- {p:[[.15,.72],[.40,.72],[.62,.71],[.86,.70]],w:.55}
-];
-var wadi=[[.06,.10],[.10,.24],[.16,.36],[.17,.50],[.20,.66],[.26,.82],[.30,.98]];
-var hubs={dir:[.15,.25],olaya:[.44,.42],murabba:[.50,.66],malqa:[.42,.12],east:[.80,.47],south:[.48,.90]};
-var hubNames={dir:['الدرعية','Diriyah'],olaya:['العليا','Olaya'],murabba:['المربع','Al Murabba'],malqa:['الملقا','Al Malqa'],east:['شرق الرياض','East Riyadh'],south:['جنوب الرياض','South Riyadh']};
-var flows=[['dir','olaya'],['malqa','olaya'],['olaya','murabba'],['murabba','east'],['murabba','south'],['dir','murabba'],['malqa','east']];
-var cityPts=[];
-function along(poly,n,jit,out,br){var segs=[],L=0,i;for(i=0;i<poly.length-1;i++){var dx=poly[i+1][0]-poly[i][0],dy=poly[i+1][1]-poly[i][1],l=Math.hypot(dx,dy);segs.push(l);L+=l}
-  for(var k=0;k<n;k++){var t=Math.random()*L,j=0;while(t>segs[j]&&j<segs.length-1){t-=segs[j];j++}var f=t/segs[j];
-    out.push([poly[j][0]+(poly[j+1][0]-poly[j][0])*f+rnd(-jit,jit),poly[j][1]+(poly[j+1][1]-poly[j][1])*f+rnd(-jit,jit),br])}}
-function buildCity(n){cityPts=[];var nr=Math.round(n*.42),ng=Math.round(n*.48),nh=n-nr-ng;
-  roads.forEach(function(r){along(r.p,Math.round(nr*r.w/6.3),.0035,cityPts,1)});
-  for(var g=0;g<ng;g++){var gx=rnd(.12,.9),gy=rnd(.05,.95);var dx=gx-.5,dy=gy-.52;if(Math.random()<Math.hypot(dx,dy)*1.15)continue;
-    gx=Math.round(gx*90)/90+rnd(-.002,.002);gy=Math.round(gy*70)/70+rnd(-.002,.002);cityPts.push([gx,gy,.45])}
-  for(var key in hubs){for(var q=0;q<nh/6;q++){var a=Math.random()*6.283,rr=Math.pow(Math.random(),2)*.05;cityPts.push([hubs[key][0]+Math.cos(a)*rr,hubs[key][1]+Math.sin(a)*rr*.8,1.2])}}
-  along(wadi,Math.round(n*.03),.006,cityPts,.3);
-  while(cityPts.length<n)cityPts.push(cityPts[(Math.random()*cityPts.length)|0]);
-  cityPts.length=n;cityPts.sort(function(){return Math.random()-.5});
-}
-function cityMap(u,v){/* fit the 1x1 map into the screen, shifted away from the text */
-  var narrow=W<700,s=narrow?Math.min(W*.96,H*.46):Math.min(W*.62,H*1.05),ox=narrow?(W-s)/2:(R.dir==='rtl'?W*.06:W-s-W*.06),oy=narrow?H*.1:(H-s)/2;
-  return [ox+u*s,oy+v*s]}
-
-function makeName(){
-  var o=document.createElement('canvas'),c=o.getContext('2d');o.width=Math.round(W);o.height=Math.round(H);
-  var en=R.getAttribute('data-l')==='en',txt=en?'ALI ALORAINI':'علي العريني';
-  var fs=Math.min(W*(en?.115:.2),H*.32);
-  c.direction=en?'ltr':'rtl';
-  c.font=(en?'300 ':'800 ')+fs+'px '+(en?'"Inter Tight",system-ui':'Zain,Tahoma');
-  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(txt,W/2,H*.43,W*.92);
-  /* every lit pixel is a candidate; particles take random ones so the name reads as solid light, not a dot grid */
-  var d=c.getImageData(0,0,o.width,o.height).data,pts=[];
-  for(var yy=0;yy<o.height;yy+=1)for(var xx=0;xx<o.width;xx+=1)if(d[(yy*o.width+xx)*4+3]>160)pts.push(xx,yy);
-  var M=pts.length/2;if(!M){pts=[W/2,H/2];M=1}
-  for(var i=0;i<N;i++){var k=(Math.random()*M)|0;P[i].nx=pts[k*2]+Math.random();P[i].ny=pts[k*2+1]+Math.random()}
-  nameReady=true;
-}
-function resize(){
-  W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
-  var n=Math.round(Math.min(7000,Math.max(3200,W*H/190)));
-  if(n!==N){N=n;P=[];for(var i=0;i<N;i++)P.push({rx:Math.random(),ry:Math.random(),rz:Math.random(),ph:Math.random()*6.283,b:rnd(.35,1)});buildCity(N)}
-  for(var j=0;j<N;j++){var c=cityMap(cityPts[j][0],cityPts[j][1]);P[j].cx=c[0];P[j].cy=c[1];P[j].cb=cityPts[j][2]}
-  makeName();
-}
-setL(sv);
-resize();
-try{Promise.all([document.fonts.load('800 100px Zain','علي'),document.fonts.load('300 100px "Inter Tight"','ALI')]).then(function(){makeName()},function(){})}catch(e){}
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){makeName()});
-var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(resize,150)});
-
-var track=document.getElementById('track'),A=document.getElementById('A'),B=document.getElementById('B'),C=document.getElementById('C'),bar=document.getElementById('bar'),pct=document.getElementById('pct');
-function cl(v,a,b){return Math.max(a,Math.min(b,v))}function seg(v,a,b){return cl((v-a)/(b-a),0,1)}
-function e3(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-var sp=0,mx=.5,my=.5,smx=.5,smy=.5;addEventListener('pointermove',function(e){mx=e.clientX/W;my=e.clientY/H});
-function flowPath(a,b){var A1=cityMap(hubs[a][0],hubs[a][1]),B1=cityMap(hubs[b][0],hubs[b][1]),mx2=(A1[0]+B1[0])/2,my2=(A1[1]+B1[1])/2-Math.hypot(B1[0]-A1[0],B1[1]-A1[1])*.22;return [A1,[mx2,my2],B1]}
-var birth=performance.now();
-function frame(now){
-  var max=track.offsetHeight-innerHeight,target=max>0?cl(scrollY/max,0,1):0;sp+=(target-sp)*(reduce?1:.07);
-  smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
-  var t1=e3(seg(sp,.06,.34)),t2=e3(seg(sp,.5,.74)),lines=seg(sp,.7,.95),time=(now-birth)/1000;
-  A.style.opacity=1-seg(sp,0,.07);
-  B.style.opacity=seg(sp,.3,.38)*(1-seg(sp,.48,.54));
-  C.style.opacity=seg(sp,.76,.86);C.style.transform='translateY('+((1-seg(sp,.76,.86))*24)+'px)';
-  bar.style.transform='scaleX('+sp.toFixed(3)+')';pct.textContent=String(Math.round(sp*100)).padStart(3,'0');
-
-  x.globalCompositeOperation='source-over';x.fillStyle='rgba(5,5,5,'+(reduce?1:.38)+')';x.fillRect(0,0,W,H);
-  x.globalCompositeOperation='lighter';
-  var intro=seg((now-birth)/1000,1,6)*(1-0)*1,vis=Math.max(.12+.88*seg(sp,0,.05),intro*.35);
-  var par=(1-t1)*(1-t2);
-  for(var i=0;i<N;i++){var p=P[i];
-    var drift=par*14,ax=p.rx*W+Math.sin(time*.25+p.ph)*drift+(smx-.5)*60*p.rz*par,ay=p.ry*H+Math.cos(time*.21+p.ph*1.3)*drift+(smy-.5)*60*p.rz*par;
-    var px=ax+(p.nx-ax)*t1,py=ay+(p.ny-ay)*t1;
-    if(t1>.98&&t2<.02){px+=Math.sin(time*1.4+p.ph)*.6;py+=Math.cos(time*1.2+p.ph)*.6}
-    px+=(p.cx-px)*t2;py+=(p.cy-py)*t2;
-    var br=p.b*(1-t2)+p.cb*t2*(.55+.45*Math.sin(time*2+p.ph)*.5+.25);
-    var a=vis*br*(.35+.65*t1*(1-t2)+.55*t2);
-    var sz=(1.1+t1*.7*(1-t2)+t2*(p.cb>1?.9:.3));
-    x.fillStyle='rgba(234,'+(200+Math.round(p.rz*30))+','+(140+Math.round(p.rz*40))+','+Math.min(1,a).toFixed(3)+')';
-    x.fillRect(px,py,sz,sz);
-  }
-  /* data flowing between districts */
-  if(lines>0){
-    x.globalCompositeOperation='lighter';x.lineCap='round';
-    flows.forEach(function(f,k){var pth=flowPath(f[0],f[1]),g=seg(lines,k*.07,k*.07+.4);if(g<=0)return;
-      x.save();x.beginPath();x.moveTo(pth[0][0],pth[0][1]);
-      var steps=40,end=Math.round(steps*g);for(var s=1;s<=end;s++){var u=s/steps,iu=1-u;x.lineTo(iu*iu*pth[0][0]+2*iu*u*pth[1][0]+u*u*pth[2][0],iu*iu*pth[0][1]+2*iu*u*pth[1][1]+u*u*pth[2][1])}
-      x.strokeStyle='rgba(201,168,106,.22)';x.lineWidth=1;x.stroke();
-      x.setLineDash([2,26]);x.lineDashOffset=-time*40-k*13;x.strokeStyle='rgba(255,226,170,.95)';x.lineWidth=2.2;x.shadowColor='rgba(234,200,130,.9)';x.shadowBlur=10;x.stroke();x.restore()});
-    x.globalCompositeOperation='source-over';
-    var en=R.getAttribute('data-l')==='en';x.font=(en?'400 11px "JetBrains Mono",monospace':'400 15px Zain,Tahoma');x.textAlign='center';
-    for(var key in hubs){var h=cityMap(hubs[key][0],hubs[key][1]),la=seg(lines,.3,.7);
-      x.fillStyle='rgba(234,212,166,'+(la*.9).toFixed(3)+')';x.beginPath();x.arc(h[0],h[1],3,0,6.283);x.fill();
-      x.strokeStyle='rgba(234,212,166,'+(la*.35).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.arc(h[0],h[1],8+Math.sin(time*2)*2,0,6.283);x.stroke();
-      x.fillStyle='rgba(243,239,231,'+(la*.85).toFixed(3)+')';x.fillText(en?hubNames[key][1].toUpperCase():hubNames[key][0],h[0],h[1]-16)}
-  }
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-})();
-</script>
-
+<body class="home">
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="top"><a class="me" href="index.html">علي العريني</a><nav class="nav" id="nav" aria-label="الرئيسية"><a href="about.html">عني</a><a href="career.html">المسيرة</a><a href="insights.html">رؤى</a><a href="contact.html">تواصل</a></nav><a class="lang" href="en/index.html" lang="en" hreflang="en" aria-label="English">EN</a><button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><i></i><i></i></button></header>
+<main id="main">
+<div class="track" id="track"><div class="stage">
+<canvas id="cv" data-mode="home" data-word="علي العريني" data-src="riyadh.bin" aria-hidden="true"></canvas>
+<div class="cap c0" data-in="-1,-1,.03,.085"><h1><span style="--i:0">البيانات</span> <span style="--i:1">لا</span> <span style="--i:2">تصف</span> <span style="--i:3">المستقبل،</span> <br><span style="--i:6" class=g>بل</span> <span style="--i:7" class=g>تبنيه.</span> </h1></div>
+<div class="cap cN" data-in=".2,.25,.33,.38"><p><b>Data &amp; Strategy</b>كل نقطة كانت مبعثرة. والبيانات حين تُرتّب تصنع هوية، وتصنع قرارًا.</p></div>
+<div class="cap cC" data-in=".5,.55,.62,.66"><div><h2>المدينة شبكة قرارات، <b>والبيانات هي ما يربطها.</b></h2><p>هذه الرياض كما ترسمها بياناتها: كل نقطة ضوء 500 ساكن.</p></div></div>
+<div class="cap cC" data-in=".71,.76,.82,.86"><div><span class="num" dir="ltr">13%</span><h2>من المساحة المأهولة يعيش عليها نصف سكان الرياض.</h2><p>رقم واحد كهذا يغيّر أين نبني، ولمن.</p></div></div>
+<div class="cap cC" data-in=".89,.94,2,2"><div><h2>وعلى هذه الخريطة <b>ثلاثة أماكن عملت على تشكيلها.</b></h2><div class="row"><a class="btn" href="career.html">اكتشف المسيرة <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></div>
+<div class="pin" data-x="-11.7" data-y="2.2"><i></i><span>الدرعية</span></div>
+<div class="pin" data-x="3.2" data-y="-2.4"><i></i><span>الرياض الخضراء</span></div>
+<div class="pin" data-x="-36.5" data-y="-13.9"><i></i><span>القدية</span></div>
+<div id="cue">مرّر</div>
+</div></div>
+<section class="s"><div class="wrap">
+<div class="two"><h2 class="big rv">أقرأ المدن بالبيانات، وأبني عليها القرار.</h2><p class="lead rv">بدأت من الهندسة المدنية، ومررت بالشراكات الوطنية وتخطيط النقل ومواقع المشاريع الكبرى. ووجهتي القادمة قيادة مؤسسة تقودها البيانات.</p></div>
+<ul class="facts rv"><li><b>5</b><span>جهات في القطاعين العام والخاص منذ 2022</span></li><li><b>3</b><span>من مشاريع الرياض الكبرى: الدرعية والرياض الخضراء والقدية</span></li><li><b>PMP</b><span>محترف إدارة مشاريع معتمد من PMI</span></li></ul>
+</div></section>
+<section class="s"><div class="wrap"><h2 class="mid rv">ثلاثة أماكن، ثلاث طرق لرؤية المشروع</h2>
+<div class="places"><article class="place rv"><img src="map-diriyah.jpg" alt="خريطة ضوئية لموقع الدرعية" width="900" height="1290" loading="lazy"><small>دار الهندسة، 2025</small><h3>الدرعية</h3><p>تصميم الطرق والتقاطعات، وتنسيقها مع الجسور والأنفاق والخدمات حتى الاعتماد.</p></article><article class="place rv"><img src="map-green.jpg" alt="خريطة ضوئية لموقع الرياض الخضراء" width="900" height="1290" loading="lazy"><small>ماركو، 2024–2025</small><h3>الرياض الخضراء</h3><p>تنسيق يومي بين الاستشاري والمقاولين وفريق السلامة، ومتابعة التقدم مقابل الجدول.</p></article><article class="place rv"><img src="map-qiddiya.jpg" alt="خريطة ضوئية لموقع Six Flags القدية" width="900" height="1290" loading="lazy"><small>شركة حدائق الربيعة، 2024</small><h3><bdi>Six Flags</bdi> القدية</h3><p>فحص الأعمال على الأرض، ومطابقتها للمخططات والمواصفات.</p></article></div></div></section>
+<section class="venture"><div class="wrap two"><div class="rv"><h2 class="mid">نبض البيانات</h2><p class="lead">منصة أسستها لتجمع البيانات المنشورة عن السعودية وتحوّلها إلى أرقام يُبنى عليها قرار.</p><div class="row"><a class="btn o" href="https://datapulseactive.com" target="_blank" rel="noopener">datapulseactive.com <svg class="arr ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div><figure class="rv shot"><img src="datapulse.jpg" alt="كثافة سكان الرياض أعمدةً من ضوء" width="1400" height="1000" loading="lazy"></figure></div></section>
+<section class="s"><div class="wrap"><h2 class="mid rv">أفكار عن المستقبل والقرار</h2><div class="list"><a class="rv" href="insights/data-builds-the-future.html"><h3>البيانات لا تصف المستقبل، بل تبنيه</h3><p>التقرير يسأل ماذا حدث. القرار يسأل ماذا نفعل الآن.</p><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="rv" href="insights/one-model-of-the-truth.html"><h3>نموذج واحد للحقيقة: ماذا يعلّم BIM المؤسسات؟</h3><p>التعارض الذي يظهر على الشاشة أرخص من التعارض الذي يظهر في الموقع.</p><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="rv" href="insights/cities-that-read-their-people.html"><h3>المدن التي تقرأ حركة سكانها</h3><p>نصف سكان الرياض يعيشون على 13% من مساحتها المأهولة. ماذا يغيّر رقم كهذا؟</p><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></section>
+<section class="gold"><div class="wrap two"><h2 class="big rv">تبني مؤسسة تقودها البيانات؟ <span>لنتحدث.</span></h2><div class="rv"><div class="row"><a class="btn" href="mailto:AlorainiAli1@gmail.com">راسلني</a><a class="btn o" href="https://www.linkedin.com/in/alorainiali" target="_blank" rel="noopener">LinkedIn <svg class="arr ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></div></section>
+</main>
+<footer class="foot"><span>© 2026 علي العريني</span><nav aria-label="روابط"><a href="https://www.linkedin.com/in/alorainiali" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:AlorainiAli1@gmail.com">البريد</a><a href="ali-aloraini.vcf">احفظ جهة الاتصال</a></nav><small>بيانات الخريطة: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"><bdi dir="ltr">© OpenStreetMap contributors</bdi></a>، <a href="https://data.humdata.org/dataset/kontur-population-dataset" target="_blank" rel="noopener">Kontur Population</a> <bdi dir="ltr">(CC BY 4.0)</bdi>، بتبسيط.</small></footer>
+<script src="site.js" defer></script><script src="scene.js" defer></script>
 </body>
 </html>
