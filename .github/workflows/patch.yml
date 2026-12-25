@@ -1,0 +1,31 @@
+name: Station note
+on:
+  push:
+    paths: ['.github/workflows/patch.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/p.py <<'PY'
+          p = 'station.js'
+          s = open(p, encoding='utf-8').read()
+          a = "if (!gl) { root.classList.add('nogl'); }"
+          b = """function flat() { var p = panel.querySelector('[data-s=over] p:not(#dare)'); root.classList.add('nogl'); if (p) p.innerHTML = en ? 'This map can’t be shown on your device. Try <a href="play.html">the other ten</a>.' : 'تعذّر عرض هذه الخريطة على جهازك. جرّب <a href="play.html">التجارب الأخرى</a>.'; }
+          if (!gl) flat();"""
+          for x, y in [(a, b), ("gl = null; root.classList.add('nogl');", "gl = null; flat();"), ("console.error(e); root.classList.add('nogl'); stage", "console.error(e); flat(); stage"), ("setTimeout(function () { root.classList.add('nogl'); }, 5000)", "setTimeout(flat, 5000)")]:
+              assert s.count(x) == 1, x
+              s = s.replace(x, y)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          python3 /tmp/p.py
+          echo "759babccc4ac630f2fbe5608ec08f9b712ae31dd97cd7a517e6827bdaeb4f9c4  station.js" | sha256sum -c
+          grep -rl --include='*.html' 'v=96789a71' . | xargs sed -i 's/v=96789a71/v=2df01351/g'
+          git config user.name "alorainiali1"
+          git config user.email "alorainiali1@users.noreply.github.com"
+          git add -A
+          git commit -m "Say so when the station map cannot be shown" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+          git push
