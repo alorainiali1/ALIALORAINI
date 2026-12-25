@@ -1,0 +1,24 @@
+name: Unpack site
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/unpack.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          z=$(ls *.zip | head -1)
+          unzip -o "$z"
+          rm "$z"
+          test "$(cat CNAME)" = "alialoraini.sa"
+          printf '%s\n' '# alialoraini.sa' '' 'Personal site of Ali Aloraini. Static, on GitHub Pages. Arabic at the root, English in en/.' '' 'Map data: OpenStreetMap contributors (ODbL) and Kontur Population 2023 (CC BY 4.0), simplified.' > README.md
+          git config user.name "alorainiali1"
+          git config user.email "alorainiali1@users.noreply.github.com"
+          git add -A
+          git commit -m "New text, ten map pages, station map, CV page, faster pictures" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+          git push
