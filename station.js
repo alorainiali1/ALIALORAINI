@@ -7,7 +7,8 @@ var root = document.documentElement, en = root.lang === 'en', $ = function (i) {
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, stage = cv.parentNode, pad = $('pad'), panel = $('panel');
 var gl = cv.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
 var clamp = C.clamp, mix = C.mix, seg = C.seg, ease = C.ease, nf = function (n) { return Math.round(n).toLocaleString('en-US'); };
-if (!gl) { root.classList.add('nogl'); }
+function flat() { var p = panel.querySelector('[data-s=over] p:not(#dare)'); root.classList.add('nogl'); if (p) p.innerHTML = en ? 'This map can’t be shown on your device. Try <a href="play.html">the other ten</a>.' : 'تعذّر عرض هذه الخريطة على جهازك. جرّب <a href="play.html">التجارب الأخرى</a>.'; }
+if (!gl) flat();
 var W = 0, H = 0, DPR = 1, narrow = false, PER = 100, DZ = .062;
 
 /* ---------- programs ---------- */
@@ -44,7 +45,7 @@ if (gl) try {
   K = prog(HEAD + 'attribute vec2 v;uniform vec3 rt;uniform float bh,bw;varying vec2 u;void main(){u=vec2(v.x,v.y*.5+.5);vec4 q=vp*vec4(vec3(st.xy,0.)+rt*v.x*bw+vec3(0.,0.,u.y*bh),1.);gl_Position=vec4(q.xy+sh*q.w,0.,q.w);}',
     'precision mediump float;varying vec2 u;uniform vec3 ca,cb;uniform float k;void main(){float x=abs(u.x);float c=exp(-x*x*260.)+.30*exp(-x*x*16.);float y=pow(1.-u.y,1.6)*smoothstep(0.,.012,u.y);gl_FragColor=vec4(mix(ca,cb,exp(-x*x*300.))*c*y*k,1.);}');
   A = prog(C.SKYV, C.SKYF);
-} catch (e) { gl = null; root.classList.add('nogl'); if (window.console) console.error(e); }
+} catch (e) { gl = null; flat(); if (window.console) console.error(e); }
 function buf(d, use) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use || gl.STATIC_DRAW); return b; }
 function attr(l, b, n) { if (l === undefined || l < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0); }
 
@@ -228,14 +229,14 @@ show('over');
 fetch(cv.dataset.src).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function (b) {
   var d = C.parse(b); if (!gl) { ix = C.index(d.cells); return; }
   build(d); size(); challenge(); ready = true; root.classList.add('on'); window.__ready = true; window.__st = { drop: drop, state: function () { return { mode: mode, site: site, best: find.best, to: !!to, count: count, dpr: DPR }; }, cam: cam };
-}).catch(function (e) { if (typeof e !== 'number' && window.console) console.error(e); root.classList.add('nogl'); stage.classList.add('off'); });
+}).catch(function (e) { if (typeof e !== 'number' && window.console) console.error(e); flat(); stage.classList.add('off'); });
 if (gl) {
   var vis = true, upd = function () { run(vis && !document.hidden); };
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; upd(); }).observe(stage);
   document.addEventListener('visibilitychange', upd); upd();
   var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (ready) size(); }, 140); });
   addEventListener('hashchange', function () { if (ready) challenge(); });
-  var gone = 0; cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); run(false); gone = setTimeout(function () { root.classList.add('nogl'); }, 5000); });
+  var gone = 0; cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); run(false); gone = setTimeout(flat, 5000); });
   cv.addEventListener('webglcontextrestored', function () { clearTimeout(gone); location.reload(); });
 }
 })();
