@@ -66,11 +66,14 @@ var A = prog(C.SKYV, C.SKYF);
 var Z = prog('precision highp float;attribute vec4 v;uniform mat4 vp;uniform vec2 sh,dir;uniform float k;varying float f;void main(){vec2 p=v.xy+vec2(-dir.y,dir.x)*v.w*.13+dir*abs(v.z)*k*step(0.,v.z);f=step(0.,v.z);vec4 q=vp*vec4(p,0.,1.);gl_Position=vec4(q.xy+sh*q.w,0.,q.w);}',
   'precision mediump float;varying float f;uniform float al;void main(){gl_FragColor=vec4(0.,0.,0.,al*(1.-f*.75));}');
 
+var Q = prog('precision highp float;attribute vec4 v;uniform mat4 vp;uniform vec2 sh;uniform float k;void main(){vec4 q=vp*vec4(v.xy+v.zw*k,.02,1.);gl_Position=vec4(q.xy+sh*q.w,0.,q.w);}', 'precision mediump float;uniform vec3 col;void main(){gl_FragColor=vec4(col,1.);}');
 function buf(data, use) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, use || gl.STATIC_DRAW); return b; }
 function attr(loc, b, n) { if (loc === undefined || loc < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 0, 0); }
 
 /* ---------- data ---------- */
-var B = {};
+var B = {}, rings = null;
+/* a circle around every metro station: 800 m in a straight line, then 580 m, which holds as many buildings as an 800 m walk */
+function makeRings(s) { var o = [], n = 28; s.forEach(function (t) { for (var i = 0; i < n; i++) [i, i + 1].forEach(function (k) { o.push(t[2], t[3], Math.cos(k / n * 6.2832), Math.sin(k / n * 6.2832)); }); }); rings = { b: buf(new Float32Array(o)), n: o.length / 4 }; }
 function makePoints(cells) {
   var r, c, tall, i, k, j = 0, carry = 0, tot = 0;
   if (cells) { for (i = 0; i < cells.length; i++) tot += cells[i][2]; N = Math.round(tot / PER); } else N = innerWidth < 760 ? 6500 : 10000;
@@ -156,31 +159,36 @@ function camera(tx, ty, dist, pitch, yaw) {
 function project(x, y, z) { var w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15]; return [((vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) / w + sh[0] + 1) / 2 * W, (1 - ((vp[1] * x + vp[5] * y + vp[9] * z + vp[13]) / w + sh[1])) / 2 * H, w]; }
 
 /* ---------- frame ---------- */
+/* scroll to scene time: the name holds a while, the flight to the city is quick */
+var WY = [0, .1, .28, .48, .82, 1], WS = [0, .085, .25, .34, .9, 1];
+function bend(v, a, b) { for (var i = 1; i < 5 && v > a[i]; i++); return b[i - 1] + (b[i] - b[i - 1]) * clamp((v - a[i - 1]) / (a[i] - a[i - 1]), 0, 1); }
+function warp(y) { return bend(y, WY, WS); } function unwarp(s) { return bend(s, WS, WY); }
 var sp = 0, birth = 0, last = 0, mx = 9, my = 9, tilt = 0, tl = 0, raf = 0, running = false, slow = 0, slowed = false, frames = 0;
 var caps = [].slice.call(document.querySelectorAll('[data-in]')).map(function (e) { var v = e.dataset.in.split(','); return { e: e, a: +v[0], b: +v[1], c: +v[2], d: +v[3] }; });
 var pins = [].slice.call(document.querySelectorAll('.pin')).map(function (e) { return { e: e, x: +e.dataset.x, y: +e.dataset.y }; });
 var cue = document.getElementById('cue');
 function captions() {
-  caps.forEach(function (c) { var o = (c.a < 0 ? 1 : seg(sp, c.a, c.b)) * (c.d > 1 ? 1 : 1 - seg(sp, c.c, c.d)); c.e.style.opacity = o; c.e.classList.toggle('off', o < .4); c.e.style.transform = 'translateY(' + ((c.a < 0 ? 0 : (1 - seg(sp, c.a, c.b)) * 26) - seg(sp, c.c, c.d) * (c.d > 1 ? 0 : 26)) + 'px)'; });
+  var past = home ? clamp((scrollY - track.offsetTop - track.offsetHeight + innerHeight) / innerHeight, 0, 1) : 0, stay = 1 - (narrow ? seg(past, .4, .62) : seg(past, .12, .34));   /* the last text leaves before it meets the menu */
+  caps.forEach(function (c) { var o = (c.a < 0 ? 1 : seg(sp, c.a, c.b)) * (c.d > 1 ? stay : 1 - seg(sp, c.c, c.d)); c.e.style.opacity = o; c.e.classList.toggle('off', o < .4); c.e.style.transform = 'translateY(' + ((c.a < 0 ? 0 : (1 - seg(sp, c.a, c.b)) * 26) - seg(sp, c.c, c.d) * (c.d > 1 ? 0 : 26)) + 'px)'; });
   if (cue && !guest) cue.style.opacity = 1 - seg(sp, .0, .04);
   if (clk && !guest) clk.style.opacity = 1 - seg(sp, .03, .085);
 }
 /* tabbing into a moment that is not on screen scrolls to it */
-if (home) caps.forEach(function (c) { c.e.addEventListener('focusin', function () { if (c.e.classList.contains('off')) scrollTo({ top: track.offsetTop + (c.d > 1 ? .97 : (c.b + c.c) / 2) * (track.offsetHeight - innerHeight), behavior: 'instant' }); }); });
+if (home) caps.forEach(function (c) { c.e.addEventListener('focusin', function () { if (c.e.classList.contains('off')) scrollTo({ top: track.offsetTop + (c.d > 1 ? .97 : unwarp((c.b + c.c) / 2)) * (track.offsetHeight - innerHeight), behavior: 'instant' }); }); });
 /* ---------- Riyadh's hour ---------- */
-var NIGHT = C.look({ el: -40, az: 0, up: true }), look = NIGHT, want = null, lookAt = -1e9, pick = -1, cur = -1, dir = -1;
+var NIGHT_SUN = { el: -40, az: 0, up: true }, NIGHT = C.look(NIGHT_SUN), look = NIGHT, want = null, lookAt = -1e9, pick = -1, cur = -1, dir = -1;
 var PH = en ? ['Night', 'First light', 'Sunrise', 'Daytime', 'Before sunset', 'Dusk'] : ['ليل', 'أول الضوء', 'شروق', 'نهار', 'قبل الغروب', 'بعد الغروب'];
 var clk = document.getElementById('clk'), bar = document.getElementById('now'), hour = document.getElementById('hour'), nowt = document.getElementById('nowt'), nowb = document.getElementById('nowb');
 function ms() { return window.__now || Date.now(); }
 function put(e, t) { if (e && e.textContent !== t) e.textContent = t; }
 function tick() {   /* text and slider, once a second */
-  var n = ms(), m = pick < 0 ? C.minutes(n) : pick, s = C.sun(C.atMinute(n, m)), p = PH[C.phase(s)], c = C.clock(m, en); cur = m; want = s;
+  if (!hour) { want = NIGHT_SUN; return; } var n = ms(), m = pick < 0 ? C.minutes(n) : pick, s = C.sun(C.atMinute(n, m)), p = PH[C.phase(s)], c = C.clock(m, en); cur = m; want = s;
   put(clk, (en ? 'Riyadh now, ' : 'الرياض الآن ') + C.clock(C.minutes(n), en)); put(nowt, (pick < 0 ? (en ? 'Riyadh now, ' : 'الرياض الآن ') : (en ? 'Riyadh at ' : 'الرياض الساعة ')) + c + (p === PH[0] || p === PH[3] ? '' : (en ? ', ' : '، ') + (en ? p.toLowerCase() : p)));
   if (hour) { if (pick < 0) hour.value = Math.floor(m); hour.setAttribute('aria-valuetext', c + ', ' + p); nowb.hidden = pick < 0; }
 }
 if (hour) {
   (function () { var g = [], n = ms(); for (var i = 0; i <= 24; i++) { var k = C.look(C.sun(C.atMinute(n, Math.min(1439, i * 60)))), q = k.haze.map(function (v, j) { return Math.round(255 * Math.min(1, v * 1.5 + k.sun[j] * .3 + .02)); }); g.push('rgb(' + q + ') ' + (i / 24 * 100).toFixed(1) + '%'); } hour.style.setProperty('--day', 'linear-gradient(to right,' + g.join(',') + ')'); })();
-  bar.hidden = false; clk.hidden = false; hour.addEventListener('input', function () { pick = +hour.value; tick(); }); nowb.addEventListener('click', function () { pick = -1; tick(); hour.focus({ preventScroll: true }); }); tick();
+  bar.hidden = false; if (clk) clk.hidden = false; hour.addEventListener('input', function () { pick = +hour.value; tick(); }); nowb.addEventListener('click', function () { pick = -1; tick(); hour.focus({ preventScroll: true }); }); tick();
 }
 function sky(now, dt) {
   if (now - lookAt > 1000) { lookAt = now; tick(); }
@@ -194,20 +202,20 @@ function hello(u) { var k = u > .5 ? 1 : 0; if (k !== said) { said = k; hi.class
 function draw(now) {
   if (!N && !home) return; if (!birth) birth = last = now;
   var t = window.__t === undefined ? (now - birth) / 1000 : window.__t, dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (home) { var max = track.offsetHeight - innerHeight, y = clamp(-track.getBoundingClientRect().top / max, 0, 1); if (reduce) y = y < .14 ? 0 : y < .44 ? .29 : y < .69 ? .58 : y < .88 ? .79 : 1; sp += (y - sp) * (reduce || Math.abs(y - sp) > .5 ? 1 : 1 - Math.exp(-dt * 7)); }
+  if (home) { var max = track.offsetHeight - innerHeight, y = clamp(-track.getBoundingClientRect().top / max, 0, 1); y = reduce ? (y < .25 ? 0 : y < .6 ? .29 : 1) : warp(y); sp += (y - sp) * (reduce || Math.abs(y - sp) > .5 ? 1 : 1 - Math.exp(-dt * 7)); }
   if (home && !N) { captions(); return; }
   var hold = window.__hold; if (hold !== undefined) sp = hold;
   tilt += (tl - tilt) * .04;
-  var g = home ? ease(seg(sp, .05, .22)) : (reduce ? 1 : ease(seg(t, .25, 2.3))), m = home && ready ? ease(seg(sp, .34, .52)) : 0, rise = ease(seg(sp, .64, .8)), road = seg(sp, .46, .6);
+  var g = home ? ease(seg(sp, .05, .22)) : (reduce ? 1 : ease(seg(t, .25, 2.3))), m = home && ready ? ease(seg(sp, .34, .52)) : 0, rise = ease(seg(sp, .64, .74)) * (1 - .55 * ease(seg(sp, .7, .78))), road = seg(sp, .46, .6);
   var gu = 1; if (guest) { gu = reduce ? (sp > .05 ? 1 : 0) : Math.max(ease(seg(t, 5.2, 7.6)), ease(seg(sp, .02, .16))); g = reduce ? 1 : Math.max(g, ease(seg(t, .4, 2.6))); hello(gu); }
   gl.viewport(0, 0, cv.width, cv.height);
   if (home) sky(now, dt); else { gl.clearColor(.0196, .0196, .0196, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
   if (home) {
-    var c1 = ease(seg(sp, .62, .82)), c2 = ease(seg(sp, .82, .97)), side = narrow ? 0 : (en ? 1 : -1), asp = W / H;
+    var c1 = ease(seg(sp, .62, .82)), c2 = ease(seg(sp, .86, .98)), side = narrow ? 0 : (en ? 1 : -1), asp = W / H;
     var fit = narrow ? 98 / Math.min(asp * 1.12, .75) * .62 : 84;
-    var dist = mix(mix(fit, narrow ? 76 : 58, c1), narrow ? 188 : 92, c2), pitch = mix(mix(.0, 1.04, c1), .74, c2), dir = en && !narrow ? 1 : -1, yaw = mix(mix(0, dir * .5, c1), dir * .14, c2) + tilt * .1 + (reduce ? 0 : Math.sin(t * .1) * .03);
-    camera(mix(mix(1, 3, c1), narrow ? -13.5 : -11, c2), mix(mix(-2, -2, c1), narrow ? 2 : -3, c2), dist, pitch, yaw);
+    var dist = mix(mix(fit, narrow ? 76 : 58, c1), narrow ? 112 : 84, c2), pitch = mix(mix(.0, .62, c1), .5, c2), dir = en && !narrow ? 1 : -1, yaw = mix(mix(0, dir * .5, c1), dir * .14, c2) + tilt * .1 + (reduce ? 0 : Math.sin(t * .1) * .03);
+    camera(mix(mix(1, 3, c1), 3, c2), mix(mix(-2, narrow ? 2 : -1, c1), narrow ? 2 : 0, c2), dist, pitch, yaw);
     sh[0] = side * mix(mix(.36, .22, c1), .3, c2); sh[1] = narrow ? mix(.3, .28, c1) : mix(0, .04, c1);
     if (ready && road > 0) {
       gl.useProgram(L.p); gl.uniformMatrix4fv(L.u.vp, false, vp); gl.uniform2fv(L.u.sh, sh);
@@ -226,6 +234,7 @@ function draw(now) {
     attr(P.a.r, B.r, 4); attr(P.a.nm, B.nm, 4); attr(P.a.c, B.c, 4); attr(P.a.tall, B.tall, 1); gl.uniform1f(P.u.glow, 0); gl.drawArrays(gl.POINTS, 0, N);
     if (DPR > 1 || !slowed) { gl.uniform1f(P.u.glow, 1); gl.drawArrays(gl.POINTS, 0, N >> 1); }
   }
+  if (home && rings) { var ra = seg(sp, .70, .76), rk = mix(.8, .58, ease(seg(sp, .76, .84))); if (ra > 0) { gl.useProgram(Q.p); gl.uniformMatrix4fv(Q.u.vp, false, vp); gl.uniform2fv(Q.u.sh, sh); attr(Q.a.v, rings.b, 4); gl.uniform1f(Q.u.k, .8); gl.uniform3f(Q.u.col, .30 * ra, .26 * ra, .2 * ra); gl.drawArrays(gl.LINES, 0, rings.n); [rk, rk - .03, rk - .06].forEach(function (k) { gl.uniform1f(Q.u.k, k); gl.uniform3f(Q.u.col, .95 * ra, .88 * ra, .7 * ra); gl.drawArrays(gl.LINES, 0, rings.n); }); } }
   if (home) { captions(); var on = seg(sp, .88, .95); pins.forEach(function (p) { var q = project(p.x, p.y, 0); p.e.style.opacity = on; p.e.style.transform = 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; }); }
   /* step the resolution down once if the device cannot keep up */
   if (hold === undefined && ++frames > 30 && dt > .03) { if (++slow > 40) { slow = 0; if (DPR > 1) { DPR = Math.max(1, DPR - .5); size(true); } else slowed = true; } }
@@ -249,6 +258,7 @@ var LAT = '500 80px "Inter Tight"', ARA = '800 80px Zain';
 function face(f, t) { return document.fonts ? Promise.race([document.fonts.load(f, t), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve(); }
 var fonts = Promise.all([face(en ? LAT : ARA, word), home ? C.guest(location.hash, KEY).then(function (n) { guest = n; return n && face(/[\u0621-\u06CC]/.test(n) ? ARA : LAT, n); }) : 0]);
 size();
+if (home && cv.dataset.metro) fetch(cv.dataset.metro).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (d) { makeRings(d.s); }).catch(function () {});
 (home ? Promise.all([fetch(cv.dataset.src).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(parse).catch(function () { return null; }), fonts]).then(function (a) { if (guest) greet(); begin(a[0]); }) : fonts.then(function () { begin(null); })).then(function () { window.__ready = true; });
 var vis = true, upd = function () { run(vis && !document.hidden); };
 if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; upd(); }, { rootMargin: '60px' }).observe(track || stage);

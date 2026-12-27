@@ -130,7 +130,7 @@ function scan() {
 }
 function arrive() { var b = find.best; spot = b; bestTo = 1; show('best', true); fly(view('low', b.x, b.y), 2.6); heatTo = 0; say(nf(C.round(b.n)) + (en ? ' residents at the best spot' : ' ساكن عند أفضل مكان')); }
 var T = en ? { top: 'This is one of the best spots in Riyadh.', near: 'Close. One spot still serves more.', mid: 'Not bad, but other spots serve more people.', low: 'Well below the best spot. Try a denser neighbourhood.', won: 'Your station beats your friend’s, which serves #.', lost: 'Your friend’s station serves #, more than yours.', same: 'You and your friend are level, at #.', copied: 'Link copied.', nocopy: 'Copy the link from here:', msg: 'I put one station in Riyadh and it serves about # residents. Where would you put it?' }
-  : { top: 'هذا من أفضل الأماكن في الرياض.', near: 'قريب من الأفضل، وهناك مكان يخدم أكثر.', mid: 'اختيار معقول، وهناك أماكن تخدم سكانًا أكثر.', low: 'أقل بكثير من أفضل مكان. جرّب حيًا أكثف.', won: 'محطتك أفضل من محطة صديقك. محطته تخدم #.', lost: 'محطة صديقك تخدم #، أكثر من محطتك.', same: 'تعادلت مع صديقك، عند #.', copied: 'تم نسخ الرابط.', nocopy: 'انسخ الرابط من هنا:', msg: 'جربت أحط محطة في الرياض، وتخدم تقريبًا # ساكن. وين تحطها أنت؟' };
+  : { top: 'هذا من أفضل الأماكن في الرياض.', near: 'قريب من الأفضل، وهناك مكان يخدم أكثر.', mid: 'اختيار معقول، وهناك أماكن تخدم سكانًا أكثر.', low: 'أقل بكثير من أفضل مكان. جرّب حيًا أكثف.', won: 'محطتك أفضل من محطة صديقك. محطته تخدم #.', lost: 'محطة صديقك تخدم #، أكثر من محطتك.', same: 'تعادلت مع صديقك، عند #.', copied: 'تم نسخ الرابط.', nocopy: 'انسخ الرابط من هنا:', msg: 'وضعت محطة في الرياض تخدم نحو # ساكن. أين تضعها أنت؟' };
 
 /* ---------- drawing ---------- */
 function use(p, s) { gl.useProgram(p.p); gl.uniformMatrix4fv(p.u.vp, false, vp); gl.uniform2fv(p.u.sh, sh); if (p.u.st) gl.uniform3f(p.u.st, s ? s.x : 0, s ? s.y : 0, s ? s.r : 0); }
@@ -224,7 +224,7 @@ on('send', function () { var d = { text: words, url: link }; if (file && navigat
 dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
 
 /* ---------- start ---------- */
-function challenge() { var p = C.siteFrom(location.hash); if (!p) return; rival = { x: p[0], y: p[1], n: ix.served(p[0], p[1]) }; $('dare').textContent = (en ? 'A friend’s station serves about # residents. Can you do better?' : 'محطة صديقك تخدم تقريبًا # ساكن. هل تجد مكانًا أفضل؟').replace('#', nf(C.round(rival.n))); $('dare').hidden = false; }
+function challenge() { var p = C.siteFrom(location.hash); if (!p) return; rival = { x: p[0], y: p[1], n: ix.served(p[0], p[1]) }; $('dare').textContent = (en ? 'A friend’s station serves about # residents. Can you do better?' : 'محطة صديقك تخدم نحو # ساكن. هل تجد مكانًا أفضل؟').replace('#', nf(C.round(rival.n))); $('dare').hidden = false; }
 show('over');
 fetch(cv.dataset.src).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(function (b) {
   var d = C.parse(b); if (!gl) { ix = C.index(d.cells); return; }
